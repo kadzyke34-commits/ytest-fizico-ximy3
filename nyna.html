@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тест</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 20px;
+    color: #2f2f2f;
+    overflow-x: hidden;
+}
+
+/* 🌫️ Туман */
+.mist {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.4), transparent 60%),
+                radial-gradient(circle at 70% 50%, rgba(255,255,255,0.3), transparent 60%);
+    animation: moveMist 40s linear infinite;
+    z-index: -1;
+}
+
+.mist2 {
+    animation: moveMistReverse 60s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes moveMist {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@keyframes moveMistReverse {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+}
+
+/* Основной фон */
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #dfe7ec, #cfd8dc, #e6eef2);
+    z-index: -2;
+}
+
+h1 {
+    text-align: center;
+    color: #263238;
+}
+
+h2 {
+    margin-top: 30px;
+    color: #37474f;
+}
+
+.question {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0,0,0,0.08);
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.question:hover {
+    transform: translateY(-3px);
+}
+
+label {
+    display: block;
+    margin: 6px 0;
+    cursor: pointer;
+}
+
+button {
+    display: block;
+    margin: 25px auto;
+    padding: 12px 28px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    background: #78909c;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #546e7a;
+}
+
+.correct { color: #2e7d32; }
+.wrong { color: #c62828; }
+
+#result {
+    background: rgba(255,255,255,0.8);
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="mist"></div>
+<div class="mist mist2"></div>
+
+<h1>Тест по химии и физике</h1>
+
+<form id="quiz">
+
+<h2>🧪 Химия</h2>
+
+<script>
+const chemistry = [
+["Какой элемент имеет химический символ O?","Золото","Кислород","Осмий"],
+["Что такое молекула?","Наименьшая часть вещества, сохраняющая его свойства","Вид атома","Заряженная частица"],
+["Какой газ необходим для дыхания?","Водород","Азот","Кислород"],
+["Формула воды:","CO₂","H₂O","O₂"],
+["Что происходит при химической реакции?","Меняется только форма вещества","Образуются новые вещества","Меняется цвет без изменений состава"],
+["Какой металл самый лёгкий?","Железо","Литий","Медь"],
+["Что такое pH?","Масса вещества","Плотность","Кислотность среды"],
+["Какая частица имеет отрицательный заряд?","Протон","Электрон","Нейтрон"],
+["Какой элемент является благородным газом?","Гелий","Кислород","Водород"],
+["Что такое раствор?","Смесь веществ","Чистое вещество","Газ"],
+["Какой из этих элементов — металл?","Сера","Железо","Кислород"],
+["Что показывает периодическая таблица?","Только металлы","Расположение элементов","Температуру веществ"],
+["Какой процесс называется окислением?","Присоединение кислорода","Потеря массы","Растворение"],
+["Что такое атом?","Самая большая частица","Наименьшая частица химического элемента","Смесь веществ"],
+["Какой газ выделяется при горении?","Углекислый газ","Водород","Азот"]
+];
+
+chemistry.forEach((q,i)=>{
+document.write(`
+<div class="question">
+<p><b>${i+1}. ${q[0]}</b></p>
+<label><input type="radio" name="c${i+1}" value="A"> ${q[1]}</label>
+<label><input type="radio" name="c${i+1}" value="B"> ${q[2]}</label>
+<label><input type="radio" name="c${i+1}" value="C"> ${q[3]}</label>
+</div>
+`);
+});
+</script>
+
+<h2>⚡ Физика</h2>
+
+<script>
+const physics = [
+["Что изучает физика?","Живые организмы","Законы природы","Языки"],
+["Единица измерения силы:","Ватт","Паскаль","Ньютон"],
+["Прибор для измерения температуры:","Барометр","Термометр","Амперметр"],
+["Скорость — это:","Путь за единицу времени","Масса тела","Сила давления"],
+["Что такое энергия?","Способность совершать работу","Масса","Объём"],
+["Сила тяжести направлена:","Вверх","Вниз","Вбок"],
+["Единица измерения массы:","Килограмм","Ньютон","Джоуль"],
+["Какой прибор измеряет силу тока?","Вольтметр","Амперметр","Термометр"],
+["Что такое давление?","Сила на площадь","Масса на объём","Скорость на время"],
+["Свет — это:","Газ","Волна","Жидкость"],
+["Что происходит при трении?","Увеличивается скорость","Возникает сопротивление","Исчезает масса"],
+["Единица измерения энергии:","Джоуль","Ньютон","Вольт"],
+["Земля притягивает тела благодаря:","Магнетизму","Гравитации","Давлению"],
+["Что такое сила?","Мера взаимодействия тел","Объём вещества","Температура"],
+["Какой вид энергии у движущегося тела?","Потенциальная","Кинетическая","Химическая"]
+];
+
+physics.forEach((q,i)=>{
+document.write(`
+<div class="question">
+<p><b>${i+1}. ${q[0]}</b></p>
+<label><input type="radio" name="p${i+1}" value="A"> ${q[1]}</label>
+<label><input type="radio" name="p${i+1}" value="B"> ${q[2]}</label>
+<label><input type="radio" name="p${i+1}" value="C"> ${q[3]}</label>
+</div>
+`);
+});
+</script>
+
+<button type="button" onclick="check()">Проверить ответы</button>
+
+</form>
+
+<div id="result"></div>
+
+<script>
+function check() {
+const chemAns = ["B","A","C","B","B","B","C","B","A","A","B","B","A","B","A"];
+const physAns = ["B","C","B","A","A","B","A","B","A","B","B","A","B","A","B"];
+
+let score = 0;
+let out = "<h2>Результаты</h2>";
+
+out += "<h3>Химия:</h3>";
+chemAns.forEach((ans,i)=>{
+let sel = document.querySelector(`input[name=c${i+1}]:checked`);
+if(sel && sel.value===ans){ score++; out+=`<p class="correct">${i+1} — правильно</p>`;}
+else{ out+=`<p class="wrong">${i+1} — неправильно</p>`;}
+});
+
+out += "<h3>Физика:</h3>";
+physAns.forEach((ans,i)=>{
+let sel = document.querySelector(`input[name=p${i+1}]:checked`);
+if(sel && sel.value===ans){ score++; out+=`<p class="correct">${i+1} — правильно</p>`;}
+else{ out+=`<p class="wrong">${i+1} — неправильно</p>`;}
+});
+
+out += `<h2>Общий результат: ${score} / 30</h2>`;
+document.getElementById("result").innerHTML = out;
+}
+</script>
+
+</body>
+</html>
